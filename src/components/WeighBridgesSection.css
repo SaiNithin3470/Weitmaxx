@@ -1,0 +1,393 @@
+/* =============================================
+   WEITMAXX — INTERACTIVE WEIGH BRIDGES SHOWCASE
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* ── Section Wrapper ── */
+.wbs {
+    background: #f8f9fa;
+    padding: 72px 48px 88px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ── Section Header ── */
+.wbs__header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 48px;
+}
+
+.wbs__eyebrow {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #e31b23;
+    margin-bottom: 12px;
+}
+
+.wbs__title {
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    color: #1a1a1a;
+    margin: 0 0 16px 0;
+    letter-spacing: -0.8px;
+    line-height: 1.1;
+}
+
+.wbs__title-bar {
+    width: 60px;
+    height: 4px;
+    background: #e31b23;
+    margin: 0 auto 20px;
+    border-radius: 2px;
+}
+
+.wbs__subtitle {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ── Showcase Layout (Desktop Split) ── */
+.wbs__showcase {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 40px;
+    max-width: 1240px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+/* =============================================
+   LEFT: NAVIGATION PANEL
+   ============================================= */
+.wbs__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+/* Nav Button */
+.wbs__nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+    padding: 18px 20px;
+    border-radius: 6px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #444;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    outline: none;
+}
+
+.wbs__nav-text {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+}
+
+.wbs__nav-badge {
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: #e31b23;
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-left: 10px;
+}
+
+.wbs__nav-arrow {
+    font-size: 1.1rem;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.25s ease;
+    color: #e31b23;
+}
+
+/* Nav Button: Hover & Active States */
+.wbs__nav-btn:hover {
+    background: rgba(227, 27, 35, 0.04);
+    color: #1a1a1a;
+}
+
+.wbs__nav-btn--active,
+.wbs__nav-btn--active:hover {
+    background: #1a1a1a;
+    color: #ffffff;
+    border-color: #1a1a1a;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.wbs__nav-btn--active .wbs__nav-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.wbs__nav-btn--active .wbs__nav-badge {
+    background: #ffffff;
+    color: #1a1a1a;
+}
+
+
+/* =============================================
+   RIGHT: CONTENT PANEL
+   ============================================= */
+.wbs__content {
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Images Container — Crossfade Implementation */
+.wbs__images {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    background: #111;
+}
+
+.wbs__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    transition: opacity 0.6s ease, transform 4s ease;
+    transform: scale(1.04);
+}
+
+.wbs__img--active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 1;
+}
+
+/* Gradient overlay to make tag readable */
+.wbs__img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.4) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Red Tag on image */
+.wbs__img-tag {
+    position: absolute;
+    bottom: 24px;
+    left: 40px;
+    background: #e31b23;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    z-index: 3;
+    clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
+}
+
+/* Text Details Container */
+.wbs__details {
+    padding: 28px 36px 32px;
+    flex: 1;
+}
+
+/* Add a subtle reveal animation when active item changes */
+.wbs__details-inner {
+    animation: wbsFadeUp 0.4s ease forwards;
+}
+
+@keyframes wbsFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.wbs__detail-title {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #1a1a1a;
+    margin: 0 0 10px 0;
+    letter-spacing: -0.4px;
+    line-height: 1.2;
+}
+
+.wbs__detail-desc {
+    font-size: 0.875rem;
+    color: #555;
+    line-height: 1.65;
+    margin: 0 0 18px 0;
+    max-width: 92%;
+}
+
+/* Feature Bullets (Grid Layout) */
+.wbs__detail-bullets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    margin: 0 0 24px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wbs__detail-bullet {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.wbs__detail-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #e31b23;
+    flex-shrink: 0;
+}
+
+/* View Details CTA Button */
+.wbs__detail-cta,
+.wbs__detail-cta:visited,
+.wbs__detail-cta:active,
+.wbs__detail-cta:focus {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #1a1a1a;
+    color: #ffffff;
+    padding: 12px 28px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.25s ease;
+}
+
+.wbs__detail-cta:hover {
+    background: #e31b23;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(227, 27, 35, 0.35);
+}
+
+.wbs__cta-arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.wbs__detail-cta:hover .wbs__cta-arrow {
+    transform: translateX(5px);
+}
+
+
+/* =============================================
+   RESPONSIVE LAYOUT
+   ============================================= */
+@media (max-width: 1024px) {
+    .wbs__showcase {
+        grid-template-columns: 280px 1fr;
+        gap: 24px;
+    }
+
+    .wbs__images {
+        height: 360px;
+    }
+}
+
+@media (max-width: 860px) {
+    .wbs {
+        padding: 72px 24px 80px;
+    }
+
+    /* Stack Nav on top of Content on tablet/mobile */
+    .wbs__showcase {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .wbs__nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 8px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .wbs__nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .wbs__nav-btn {
+        flex-shrink: 0;
+        width: auto;
+        padding: 14px 24px;
+        justify-content: center;
+        border-radius: 4px;
+    }
+
+    .wbs__nav-arrow {
+        display: none;
+        /* Hide arrows in horizontal row mode */
+    }
+
+    .wbs__detail-bullets {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .wbs {
+        padding: 60px 16px 72px;
+    }
+
+    .wbs__images {
+        height: 260px;
+    }
+
+    .wbs__details {
+        padding: 32px 24px;
+    }
+
+    .wbs__detail-title {
+        font-size: 1.5rem;
+    }
+
+    .wbs__detail-desc {
+        font-size: 0.95rem;
+        max-width: 100%;
+    }
+}

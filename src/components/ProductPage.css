@@ -1,0 +1,534 @@
+/* =============================================
+   WEITMAXX — PRODUCT PAGE (PDP) STYLES
+   Two-column product detail page layout
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* ── Reset & Base ── */
+.pp-page {
+    font-family: 'Inter', sans-serif;
+    background: #f5f5f5;
+    min-height: 100vh;
+    color: #1a1a1a;
+}
+
+/* ══════════════════════════════════════════
+   BREADCRUMB BAR
+══════════════════════════════════════════ */
+.pp-breadcrumb {
+    background: #fff;
+    border-bottom: 1px solid #eaeaea;
+    padding: 11px 48px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: #555;
+}
+
+.pp-breadcrumb__label {
+    font-weight: 600;
+    color: #333;
+    margin-right: 4px;
+}
+
+.pp-breadcrumb__link {
+    color: #e31b23;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.18s;
+}
+
+.pp-breadcrumb__link:hover {
+    color: #b01018;
+    text-decoration: underline;
+}
+
+.pp-breadcrumb__sep {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.pp-breadcrumb__current {
+    color: #555;
+    font-weight: 500;
+}
+
+/* ══════════════════════════════════════════
+   TWO-COLUMN TOP SECTION
+══════════════════════════════════════════ */
+.pp-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 36px auto 0;
+    padding: 0 40px;
+    align-items: start;
+}
+
+/* ── Gallery (left column) ── */
+.pp-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pp-gallery__main {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+    background: #fff;
+}
+
+.pp-gallery__main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.pp-gallery__main:hover img {
+    transform: scale(1.03);
+}
+
+/* Thumbnail strip */
+.pp-gallery__thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.pp-gallery__thumb {
+    aspect-ratio: 1;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 2px solid #e0e0e0;
+    background: #fff;
+    cursor: pointer;
+    padding: 0;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.pp-gallery__thumb:hover {
+    border-color: #e31b23;
+    transform: translateY(-1px);
+}
+
+.pp-gallery__thumb--active {
+    border-color: #e31b23;
+}
+
+.pp-gallery__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ── Info panel (right column) ── */
+.pp-info {
+    background: #fff;
+    border-radius: 6px;
+    border: 1px solid #e8e8e8;
+    padding: 36px 36px 32px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+}
+
+.pp-info__title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 900;
+    color: #e31b23;
+    margin: 0 0 10px 0;
+    line-height: 1.15;
+    letter-spacing: -0.3px;
+}
+
+.pp-info__subtitle {
+    font-size: 0.92rem;
+    color: #666;
+    margin: 0 0 20px 0;
+    font-weight: 500;
+    line-height: 1.55;
+}
+
+.pp-info__divider {
+    height: 1px;
+    background: #eeeeee;
+    margin: 0 0 20px 0;
+}
+
+.pp-info__description {
+    font-size: 0.9rem;
+    color: #444;
+    line-height: 1.8;
+    margin: 0 0 28px 0;
+}
+
+.pp-info__actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* ══════════════════════════════════════════
+   BUTTONS (shared)
+══════════════════════════════════════════ */
+.pp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 13px 28px;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.22s ease;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+}
+
+.pp-btn--primary {
+    background: #e31b23;
+    color: #fff;
+    border-color: #e31b23;
+}
+
+.pp-btn--primary:hover {
+    background: #c0141b;
+    border-color: #c0141b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(227, 27, 35, 0.4);
+}
+
+.pp-btn--secondary {
+    background: transparent;
+    color: #333;
+    border-color: #ccc;
+}
+
+.pp-btn--secondary:hover {
+    border-color: #e31b23;
+    color: #e31b23;
+    transform: translateY(-2px);
+}
+
+/* ══════════════════════════════════════════
+   LOWER SECTIONS
+══════════════════════════════════════════ */
+.pp-lower {
+    max-width: 1100px;
+    margin: 32px auto 0;
+    padding: 0 40px 72px;
+}
+
+/* Unified white paper for all lower sections */
+.pp-lower>.pp-section {
+    background: #fff;
+    border-radius: 0;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 32px 40px;
+    margin-bottom: 0;
+}
+
+.pp-lower>.pp-section:first-child {
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.pp-lower>.pp-section:last-of-type {
+    border-bottom: none;
+    border-radius: 0 0 8px 8px;
+}
+
+/* ── Section tag ── */
+.pp-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2a2a2a;
+    border-left: 3px solid #e31b23;
+    padding-left: 12px;
+    margin-bottom: 22px;
+    line-height: 1;
+}
+
+/* ── Features ── */
+.pp-features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px 32px;
+}
+
+.pp-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.88rem;
+    color: #333;
+    line-height: 1.55;
+}
+
+.wb-feature__svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* ── Specs table ── */
+.pp-specs {
+    overflow-x: auto;
+}
+
+.pp-specs__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+}
+
+.pp-specs__table th {
+    background: #2c2c2c;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    padding: 10px 16px;
+    text-align: left;
+    letter-spacing: 0.06em;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+}
+
+.pp-specs__table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.pp-specs__param {
+    color: #555;
+    font-weight: 500;
+    width: 42%;
+}
+
+.pp-specs__value {
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+/* ── Applications ── */
+.pp-apps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pp-app-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fafafa;
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    padding: 12px 20px;
+    min-width: 160px;
+    cursor: default;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.pp-app-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(227, 27, 35, 0.35);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.pp-app-card__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.pp-app-card__icon svg {
+    width: 20px;
+    height: 20px;
+    color: #e31b23;
+    stroke: #e31b23;
+}
+
+.pp-app-card__label {
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: #2a2a2a;
+}
+
+/* ── Bottom CTA band ── */
+.pp-cta {
+    background: #1a1a1a;
+    border-radius: 8px;
+    margin-top: 28px;
+    padding: 44px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.pp-cta__text h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 8px 0;
+}
+
+.pp-cta__text p {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+    line-height: 1.6;
+}
+
+.pp-cta__actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Override secondary btn inside dark CTA */
+.pp-cta .pp-btn--secondary {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.pp-cta .pp-btn--secondary:hover {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ══════════════════════════════════════════
+   FLOATING CTA BUTTONS
+══════════════════════════════════════════ */
+
+/* Side "Enquire now »" tab */
+.pp-float-enquire {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg) translateX(50%);
+    transform-origin: right center;
+    background: #e31b23;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border-radius: 4px 4px 0 0;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 999;
+    box-shadow: -2px 0 12px rgba(0, 0, 0, 0.2);
+    transition: background 0.2s, padding 0.2s;
+    white-space: nowrap;
+}
+
+.pp-float-enquire:hover {
+    background: #c0141b;
+    padding: 10px 24px;
+}
+
+.pp-float-enquire__arrow {
+    font-size: 1rem;
+    line-height: 1;
+    transform: rotate(-90deg);
+    display: inline-block;
+}
+
+/* Phone / call FAB */
+.pp-float-call {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #25d366;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.45);
+    text-decoration: none;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.pp-float-call:hover {
+    transform: scale(1.12);
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.55);
+}
+
+.pp-float-call svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 900px) {
+    .pp-top {
+        grid-template-columns: 1fr;
+        padding: 0 20px;
+        margin-top: 24px;
+        gap: 24px;
+    }
+
+    .pp-lower {
+        padding: 0 20px 60px;
+    }
+
+    .pp-breadcrumb {
+        padding: 10px 20px;
+    }
+
+    .pp-cta {
+        padding: 30px 24px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 560px) {
+    .pp-gallery__thumbs {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .pp-info {
+        padding: 24px 20px;
+    }
+
+    .pp-lower>.pp-section {
+        padding: 24px 20px;
+    }
+
+    .pp-cta {
+        padding: 24px 18px;
+    }
+}

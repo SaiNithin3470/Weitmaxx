@@ -1,0 +1,337 @@
+/* =============================================
+   WEITMAXX — HERO SECTION STYLES
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* =============================================
+   HERO SECTION
+   ============================================= */
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ── Image Slider ── */
+.hero__slider {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+/* 3-state crossfade — no black flash */
+.hero__slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    z-index: 0;
+    will-change: opacity, transform;
+}
+
+.hero__slide--leaving {
+    opacity: 1;
+    z-index: 1;
+    transform: scale(1.04);
+}
+
+.hero__slide--active {
+    opacity: 1;
+    z-index: 2;
+    transform: scale(1.0);
+    transition:
+        opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 7s ease;
+}
+
+/* ── Dark overlay ── */
+.hero__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to right,
+            rgba(0, 0, 0, 0.68) 0%,
+            rgba(0, 0, 0, 0.38) 55%,
+            rgba(0, 0, 0, 0.15) 100%);
+}
+
+/* ── Body (content + bottom bar) ── */
+.hero__body {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    min-height: 520px;
+}
+
+/* ── Hero content ── */
+.hero__content {
+    padding: 56px 48px 32px;
+    max-width: 680px;
+}
+
+.hero__badge {
+    display: inline-block;
+    background: #e31b23;
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    margin-bottom: 20px;
+    clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%);
+}
+
+.hero__title {
+    font-size: clamp(2rem, 4.5vw, 3.1rem);
+    font-weight: 900;
+    line-height: 1.08;
+    color: #ffffff;
+    margin: 0 0 18px 0;
+    letter-spacing: -0.5px;
+}
+
+.hero__tagline {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #e31b23;
+    margin: 0 0 14px 0;
+}
+
+.hero__description {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.65;
+    margin: 0 0 28px 0;
+    max-width: 500px;
+}
+
+/* ── CTA buttons ── */
+.hero__actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* ── Shared base ── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 13px 30px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    outline: none;
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Shimmer sweep on hover — shared */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.22) 50%,
+            transparent 100%);
+    transform: skewX(-18deg);
+    transition: left 0.52s ease;
+    pointer-events: none;
+}
+
+.btn:hover::before {
+    left: 160%;
+}
+
+/* ── Primary — Enquire Now (red) ── */
+.btn--primary,
+.btn--primary:visited,
+.btn--primary:active,
+.btn--primary:focus {
+    background: #e31b23;
+    color: #ffffff;
+    border-color: #e31b23;
+    box-shadow: 0 4px 16px rgba(227, 27, 35, 0.35);
+}
+
+.btn--primary:hover {
+    background: #c0141b;
+    color: #ffffff;
+    border-color: #c0141b;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(227, 27, 35, 0.55);
+}
+
+/* ── Secondary — Contact Us (ghost / outline) ── */
+.btn--secondary,
+.btn--secondary:visited,
+.btn--secondary:active,
+.btn--secondary:focus {
+    background: rgba(0, 0, 0, 0.35);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(2px);
+}
+
+.btn--secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border-color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn--secondary::before {
+    background: linear-gradient(120deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.1) 50%,
+            transparent 100%);
+}
+
+/* ── Arrow icon ── */
+.btn__arrow {
+    display: inline-block;
+    transition: transform 0.22s ease;
+}
+
+.btn:hover .btn__arrow {
+    transform: translateX(5px);
+}
+
+/* ── Bottom bar ── */
+.hero__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, rgba(10, 10, 10, 0.88) 100%);
+    backdrop-filter: blur(6px);
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.hero__stats {
+    display: flex;
+    align-items: center;
+}
+
+.hero__stat {
+    display: flex;
+    align-items: center;
+}
+
+.hero__stat-divider {
+    width: 1px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 0 28px;
+}
+
+.hero__stat-inner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hero__stat-check {
+    color: #e31b23;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.hero__stat-value {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1;
+    margin-bottom: 2px;
+}
+
+.hero__stat-label {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* ── Dot indicators ── */
+.hero__dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hero__dot {
+    width: 28px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.35);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.3s ease, width 0.3s ease;
+}
+
+.hero__dot--active {
+    width: 40px;
+    background: #e31b23;
+}
+
+.hero__dot:hover:not(.hero__dot--active) {
+    background: rgba(255, 255, 255, 0.65);
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 900px) {
+    .hero__content {
+        padding: 48px 20px 24px;
+    }
+
+    .hero__bottom {
+        flex-direction: column;
+        gap: 18px;
+        padding: 18px 20px;
+        align-items: flex-start;
+    }
+
+    .hero__dots {
+        align-self: center;
+    }
+
+    .hero__stat-value {
+        font-size: 1.15rem;
+    }
+
+    .hero__stat-divider {
+        margin: 0 16px;
+    }
+}

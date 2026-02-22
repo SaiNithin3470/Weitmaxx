@@ -1,0 +1,255 @@
+/* =============================================
+   WEITMAXX — OUR EXPERTISE (GATEWAY CARDS)
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+.expertise {
+    background: #111111;
+    padding: 96px 48px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ── Header ── */
+.expertise__header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 60px;
+}
+
+.expertise__eyebrow {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #e31b23;
+    margin-bottom: 12px;
+}
+
+.expertise__title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    color: #ffffff;
+    margin: 0 0 16px 0;
+    letter-spacing: -0.7px;
+    line-height: 1.1;
+}
+
+.expertise__bar {
+    width: 56px;
+    height: 4px;
+    background: #e31b23;
+    margin: 0 auto 18px;
+    border-radius: 2px;
+}
+
+.expertise__subtitle {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ── Grid ── */
+.expertise__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ── Card ── */
+.expertise__card {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    cursor: pointer;
+}
+
+.expertise__card-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.7s ease;
+    z-index: 0;
+}
+
+.expertise__card:hover .expertise__card-img {
+    transform: scale(1.05);
+}
+
+/* Deep gradient overlay — permanently dark edges + stronger base for text legibility */
+.expertise__card-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        linear-gradient(to top,
+            rgba(0, 0, 0, 0.95) 0%,
+            rgba(0, 0, 0, 0.55) 40%,
+            rgba(0, 0, 0, 0.22) 70%,
+            rgba(0, 0, 0, 0.38) 100%);
+    transition: background 0.4s ease;
+}
+
+.expertise__card:hover .expertise__card-overlay {
+    background: linear-gradient(to top,
+            rgba(180, 10, 18, 0.88) 0%,
+            rgba(0, 0, 0, 0.65) 50%,
+            rgba(0, 0, 0, 0.15) 100%);
+}
+
+.expertise__card--alt:hover .expertise__card-overlay {
+    background: linear-gradient(to top,
+            rgba(20, 20, 20, 0.95) 0%,
+            rgba(0, 0, 0, 0.65) 50%,
+            rgba(0, 0, 0, 0.15) 100%);
+}
+
+/* ── Card Content ── */
+.expertise__card-content {
+    position: relative;
+    z-index: 2;
+    padding: 40px 40px 44px;
+}
+
+.expertise__card-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #e31b23;
+    margin-bottom: 14px;
+}
+
+.expertise__card-title {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 900;
+    color: #ffffff;
+    margin: 0 0 14px 0;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+}
+
+.expertise__card-desc {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.65;
+    margin: 0 0 20px 0;
+    max-width: 380px;
+}
+
+.expertise__card-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.expertise__card-bullets li {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.65);
+    padding-left: 16px;
+    position: relative;
+}
+
+.expertise__card-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: #e31b23;
+    font-size: 0.75rem;
+}
+
+/* CTA Button */
+.expertise__card-cta,
+.expertise__card-cta:visited,
+.expertise__card-cta:active,
+.expertise__card-cta:focus {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #e31b23;
+    color: #ffffff;
+    padding: 13px 28px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: background 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.expertise__card-cta:hover {
+    background: #c0141b;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(227, 27, 35, 0.45);
+}
+
+/* Alt card — dark/neutral CTA */
+.expertise__card-cta--alt,
+.expertise__card-cta--alt:visited,
+.expertise__card-cta--alt:active,
+.expertise__card-cta--alt:focus {
+    background: #ffffff;
+    color: #1a1a1a;
+}
+
+.expertise__card-cta--alt:hover {
+    background: #f0f0f0;
+    color: #1a1a1a;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.expertise__card-arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.expertise__card-cta:hover .expertise__card-arrow {
+    transform: translateX(5px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .expertise {
+        padding: 72px 24px;
+    }
+
+    .expertise__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .expertise__card {
+        min-height: 420px;
+    }
+}
+
+@media (max-width: 600px) {
+    .expertise {
+        padding: 60px 16px;
+    }
+
+    .expertise__card {
+        min-height: 360px;
+    }
+
+    .expertise__card-content {
+        padding: 28px 24px 32px;
+    }
+}

@@ -1,0 +1,322 @@
+/* =============================================
+   WEITMAXX — TOP BAR STYLES
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* ── Keyframes ── */
+@keyframes topbar-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(227, 27, 35, 0.7);
+    }
+
+    50% {
+        opacity: 0.85;
+        transform: scale(1.15);
+        box-shadow: 0 0 0 5px rgba(227, 27, 35, 0);
+    }
+}
+
+@keyframes topbar-shimmer {
+    0% {
+        background-position: -200% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+/* ── Base ── */
+.topbar {
+    position: relative;
+    z-index: 210;
+    width: 100%;
+    background: linear-gradient(90deg, #0f0f0f 0%, #1a1a1a 50%, #111111 100%);
+    border-bottom: 1px solid rgba(227, 27, 35, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 38px;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Subtle red shimmer line at bottom */
+.topbar::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(227, 27, 35, 0.6) 30%,
+            rgba(227, 27, 35, 0.9) 50%,
+            rgba(227, 27, 35, 0.6) 70%,
+            transparent 100%);
+    background-size: 200% auto;
+    animation: topbar-shimmer 4s linear infinite;
+}
+
+/* ── Left cluster ── */
+.topbar__left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Live indicator */
+.topbar__live {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    padding-right: 20px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.topbar__live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e31b23;
+    animation: topbar-pulse 1.8s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+/* Contact links */
+.topbar__contact,
+.topbar__contact:visited,
+.topbar__contact:active,
+.topbar__contact:focus {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    transition: color 0.22s ease;
+    white-space: nowrap;
+}
+
+.topbar__contact:hover {
+    color: #e31b23;
+}
+
+.topbar__icon {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    opacity: 0.75;
+    transition: opacity 0.2s ease;
+}
+
+.topbar__contact:hover .topbar__icon {
+    opacity: 1;
+}
+
+/* Vertical divider */
+.topbar__divider {
+    display: inline-block;
+    width: 1px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.12);
+    flex-shrink: 0;
+}
+
+/* ── Right cluster ── */
+.topbar__right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Social icon buttons */
+.topbar__social,
+.topbar__social:visited,
+.topbar__social:active,
+.topbar__social:focus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    color: rgba(255, 255, 255, 0.45);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.topbar__social:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.topbar__social svg {
+    width: 13px;
+    height: 13px;
+}
+
+/* CTA button */
+.topbar__cta,
+.topbar__cta:visited,
+.topbar__cta:active,
+.topbar__cta:focus {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: linear-gradient(135deg, #e31b23 0%, #c0141b 100%);
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0 16px;
+    height: 28px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(227, 27, 35, 0.45);
+    transition: box-shadow 0.22s ease, transform 0.2s ease, background 0.22s ease;
+}
+
+/* Shimmer sweep on hover */
+.topbar__cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.25) 50%,
+            transparent 100%);
+    transform: skewX(-20deg);
+    transition: left 0.5s ease;
+}
+
+.topbar__cta:hover::before {
+    left: 150%;
+}
+
+.topbar__cta:hover {
+    background: linear-gradient(135deg, #ff2530 0%, #c0141b 100%);
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(227, 27, 35, 0.7), 0 4px 14px rgba(0, 0, 0, 0.3);
+    transform: translateY(-1px);
+}
+
+.topbar__cta-icon {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+}
+
+/* ── Responsive ── */
+
+/* Tablet / mid-range (≤ 900px): hide live indicator, shrink spacing */
+@media (max-width: 900px) {
+    .topbar {
+        padding: 0 24px;
+    }
+
+    .topbar__live {
+        display: none;
+    }
+
+    .topbar__left {
+        gap: 14px;
+    }
+
+    .topbar__right {
+        gap: 10px;
+    }
+}
+
+/* Small / mobile (≤ 600px): single clean row — no wrapping */
+@media (max-width: 600px) {
+    .topbar {
+        padding: 0 14px;
+        height: 36px;
+        flex-wrap: nowrap;
+        overflow: hidden;
+    }
+
+    .topbar__live {
+        display: none;
+    }
+
+    .topbar__social {
+        display: none;
+    }
+
+    .topbar__divider {
+        display: none;
+    }
+
+    .topbar__left {
+        gap: 10px;
+        min-width: 0;
+        flex: 1;
+        overflow: hidden;
+    }
+
+    /* Hide phone on very narrow; keep just email */
+    .topbar__contact:last-child {
+        display: none;
+    }
+
+    .topbar__contact {
+        font-size: 0.68rem;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .topbar__right {
+        flex-shrink: 0;
+        gap: 0;
+    }
+
+    .topbar__cta {
+        font-size: 0.65rem;
+        padding: 0 12px;
+        height: 24px;
+        letter-spacing: 0.05em;
+        gap: 5px;
+    }
+
+    .topbar__cta-icon {
+        width: 10px;
+        height: 10px;
+    }
+}
+
+/* Extra small (≤ 400px) */
+@media (max-width: 400px) {
+
+    .topbar__contact span,
+    .topbar__contact {
+        font-size: 0.62rem;
+    }
+}

@@ -1,0 +1,396 @@
+/* =============================================
+   WEITMAXX — NAVBAR STYLES
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* =============================================
+   NAVBAR BASE
+   ============================================= */
+.navbar {
+    position: relative;
+    z-index: 200;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    box-sizing: border-box;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Logo ── */
+.navbar__logo {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    color: #1a1a1a;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.navbar__logo span {
+    color: #e31b23;
+}
+
+/* =============================================
+   DESKTOP NAV LINKS
+   ============================================= */
+.navbar__links {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Each nav item */
+.navbar__item {
+    position: relative;
+    height: 64px;
+    display: flex;
+    align-items: center;
+}
+
+/* Plain link */
+.navbar__link {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    text-decoration: none;
+    padding: 0 16px;
+    position: relative;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+}
+
+/* Underline on the item (height: 64px, position: relative) so bottom: 0 = navbar bottom edge */
+.navbar__item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 16px;
+    right: 16px;
+    height: 2px;
+    background: #e31b23;
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+    transform-origin: left;
+    pointer-events: none;
+}
+
+.navbar__item:not(.navbar__item--has-dropdown):hover::after {
+    transform: scaleX(1);
+}
+
+.navbar__link:hover {
+    color: #e31b23;
+}
+
+/* ──────────────────────────────────────
+   DROPDOWN TRIGGER (Weigh Bridges)
+────────────────────────────────────── */
+.navbar__dropdown-trigger {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0 16px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.navbar__dropdown-trigger::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 16px;
+    right: 16px;
+    height: 2px;
+    background: #e31b23;
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+    transform-origin: left;
+}
+
+.navbar__dropdown-arrow {
+    font-size: 0.6rem;
+    transition: transform 0.2s ease;
+    line-height: 1;
+}
+
+/* Show dropdown on hover */
+.navbar__item--has-dropdown:hover .navbar__dropdown-trigger {
+    color: #e31b23;
+}
+
+.navbar__item--has-dropdown:hover .navbar__dropdown-trigger::after {
+    transform: scaleX(1);
+}
+
+.navbar__item--has-dropdown:hover .navbar__dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.navbar__item--has-dropdown:hover .navbar__dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+}
+
+/* ──────────────────────────────────────
+   DROPDOWN PANEL (dark)
+────────────────────────────────────── */
+.navbar__dropdown {
+    position: absolute;
+    top: calc(100% + 0px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    background: #1a1a1a;
+    min-width: 230px;
+    z-index: 300;
+    padding: 8px 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 0.22s ease,
+        transform 0.22s ease,
+        visibility 0.22s ease;
+}
+
+/* Red up-arrow indicator */
+.navbar__dropdown-arrow-up {
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-bottom: 7px solid #e31b23;
+}
+
+.navbar__dropdown-item,
+.navbar__dropdown-item:visited,
+.navbar__dropdown-item:active,
+.navbar__dropdown-item:focus {
+    display: block;
+    padding: 12px 22px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #f0f0f0;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
+    white-space: nowrap;
+}
+
+.navbar__dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    padding-left: 28px;
+}
+
+/* =============================================
+   HAMBURGER (mobile toggle)
+   ============================================= */
+.navbar__hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 6px;
+    z-index: 210;
+}
+
+.navbar__hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: #1a1a1a;
+    border-radius: 2px;
+    transition: all 0.28s ease;
+    transform-origin: center;
+}
+
+/* ✕ animation when open */
+.navbar__hamburger--open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.navbar__hamburger--open span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.navbar__hamburger--open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =============================================
+   MOBILE MENU PANEL
+   ============================================= */
+.navbar__mobile {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 205;
+    flex-direction: column;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+}
+
+.navbar__mobile--open {
+    max-height: 600px;
+}
+
+.navbar__mobile-link,
+.navbar__mobile-link:visited,
+.navbar__mobile-link:active,
+.navbar__mobile-link:focus {
+    display: block;
+    padding: 14px 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    text-decoration: none;
+    border-bottom: 1px solid #f0f0f0;
+    transition: color 0.2s, background 0.2s;
+}
+
+.navbar__mobile-link:hover {
+    color: #e31b23;
+    background: #fafafa;
+}
+
+/* ── Mobile Weigh Bridges group ── */
+.navbar__mobile-group {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.navbar__mobile-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s, background 0.2s;
+}
+
+.navbar__mobile-trigger--open,
+.navbar__mobile-trigger:hover {
+    color: #e31b23;
+    background: #fafafa;
+}
+
+.navbar__mobile-arrow {
+    font-size: 1.1rem;
+    font-weight: 400;
+    transition: transform 0.25s ease;
+    color: #e31b23;
+}
+
+.navbar__mobile-trigger--open .navbar__mobile-arrow {
+    transform: rotate(90deg);
+}
+
+/* Accordion sub-items */
+.navbar__mobile-sub {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    background: #f7f7f7;
+    border-left: 3px solid #e31b23;
+}
+
+.navbar__mobile-sub--open {
+    max-height: 360px;
+}
+
+.navbar__mobile-subitem,
+.navbar__mobile-subitem:visited,
+.navbar__mobile-subitem:active,
+.navbar__mobile-subitem:focus {
+    display: block;
+    padding: 11px 24px 11px 28px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: #333;
+    text-decoration: none;
+    border-bottom: 1px solid #ececec;
+    transition: color 0.2s, background 0.2s;
+}
+
+.navbar__mobile-subitem:last-child {
+    border-bottom: none;
+}
+
+.navbar__mobile-subitem:hover {
+    color: #e31b23;
+    background: #f0f0f0;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 900px) {
+
+    /* Hide desktop links, show hamburger */
+    .navbar__links {
+        display: none;
+    }
+
+    .navbar__hamburger {
+        display: flex;
+    }
+
+    .navbar {
+        padding: 0 20px;
+        position: relative;
+    }
+
+    .navbar__mobile {
+        display: flex;
+    }
+}
